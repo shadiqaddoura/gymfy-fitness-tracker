@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/*
+ * Gymfy colour system: competition bumper plates.
+ * Every section owns one plate colour (see components/navigation/nav-items.ts).
+ * Set data-plate="red|blue|yellow|green|chalk" on an element, then use the
+ * plate, plate-deep, on-plate and plate-text utilities inside it.
+ */
+:root {
+  color-scheme: light;
+  --canvas: #eff1f7;
+  --surface: #fbfbfe;
+  --raised: #e4e7f0;
+  --ink: #171a26;
+  --muted: #535a70;
+  --line: #d6dae6;
+  --line-strong: #757c95;
+  --steel: #9299b0;
+
+  --red: #cc2418;
+  --red-deep: #a8190f;
+  --red-text: #b51d12;
+  --blue: #1b4fc4;
+  --blue-deep: #143c99;
+  --blue-text: #1b4fc4;
+  --yellow: #f5b81c;
+  --yellow-deep: #dc9c05;
+  --yellow-text: #755000;
+  --green: #0b7a4b;
+  --green-deep: #075d39;
+  --green-text: #096a41;
+  --chalk: #d3d8e6;
+  --chalk-deep: #b7bed2;
+  --chalk-on: #171a26;
+  --chalk-text: #474e64;
+
+  --focus: var(--ink);
+  --flow: 1;
+  --nav-height: 4.5rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* The two dark blocks must stay identical: explicit choice, then system. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #10121b;
+  --surface: #1a1d2a;
+  --raised: #262a3b;
+  --ink: #eff1f8;
+  --muted: #a7adc3;
+  --line: #2f3448;
+  --line-strong: #7b829e;
+  --steel: #697089;
+  --red-text: #ff8b7e;
+  --blue: #2f61d8;
+  --blue-deep: #204ab0;
+  --blue-text: #96b6ff;
+  --yellow-text: #f7c948;
+  --green-text: #63d49e;
+  --chalk: #363b50;
+  --chalk-deep: #4a5069;
+  --chalk-on: #eff1f8;
+  --chalk-text: #c5cadb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --canvas: #10121b;
+    --surface: #1a1d2a;
+    --raised: #262a3b;
+    --ink: #eff1f8;
+    --muted: #a7adc3;
+    --line: #2f3448;
+    --line-strong: #7b829e;
+    --steel: #697089;
+    --red-text: #ff8b7e;
+    --blue: #2f61d8;
+    --blue-deep: #204ab0;
+    --blue-text: #96b6ff;
+    --yellow-text: #f7c948;
+    --green-text: #63d49e;
+    --chalk: #363b50;
+    --chalk-deep: #4a5069;
+    --chalk-on: #eff1f8;
+    --chalk-text: #c5cadb;
+  }
+}
+
+[dir="rtl"] {
+  --flow: -1;
+}
+
+[data-plate="red"] {
+  --plate: var(--red);
+  --plate-deep: var(--red-deep);
+  --plate-text: var(--red-text);
+  --on-plate: #fff7f5;
+}
+[data-plate="blue"] {
+  --plate: var(--blue);
+  --plate-deep: var(--blue-deep);
+  --plate-text: var(--blue-text);
+  --on-plate: #f5f8ff;
+}
+[data-plate="yellow"] {
+  --plate: var(--yellow);
+  --plate-deep: var(--yellow-deep);
+  --plate-text: var(--yellow-text);
+  --on-plate: #1b1720;
+}
+[data-plate="green"] {
+  --plate: var(--green);
+  --plate-deep: var(--green-deep);
+  --plate-text: var(--green-text);
+  --on-plate: #f3fff9;
+}
+[data-plate="chalk"] {
+  --plate: var(--chalk);
+  --plate-deep: var(--chalk-deep);
+  --plate-text: var(--chalk-text);
+  --on-plate: var(--chalk-on);
+}
+
+@theme inline {
+  --font-sans: var(--font-readex), system-ui, sans-serif;
+  --font-display: var(--font-alexandria), var(--font-readex), sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-steel: var(--steel);
+  --color-plate: var(--plate);
+  --color-plate-deep: var(--plate-deep);
+  --color-plate-text: var(--plate-text);
+  --color-on-plate: var(--on-plate);
+
+  --animate-plate-turn: plate-turn 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-plate-load: plate-load 520ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+@keyframes plate-turn {
+  from {
+    transform: rotate(calc(var(--flow) * 110deg));
+  }
+}
+
+@keyframes plate-load {
+  from {
+    transform: translateX(calc(var(--flow) * 3.5rem));
+  }
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    -webkit-text-size-adjust: 100%;
+    /* Keeps focused controls clear of the fixed bottom navigation. */
+    scroll-padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 1rem);
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-readex), system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :lang(ar) body {
+    line-height: 1.75;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer components {
+  .plate-panel {
+    --focus: var(--on-plate);
+    background: var(--plate);
+    color: var(--on-plate);
+  }
+
+  .type-display {
+    font-family: var(--font-alexandria), var(--font-readex), sans-serif;
+    font-size: clamp(2.125rem, 1.35rem + 3.6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .type-title {
+    font-family: var(--font-alexandria), var(--font-readex), sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .type-figure {
+    font-family: var(--font-alexandria), var(--font-readex), sans-serif;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Arabic letters join, so tracking stays at zero and lines need more room. */
+  :lang(ar) .type-display {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  :lang(ar) .type-title,
+  :lang(ar) .type-figure {
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
