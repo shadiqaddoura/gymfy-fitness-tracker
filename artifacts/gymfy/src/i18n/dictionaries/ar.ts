@@ -44,6 +44,7 @@ export const ar: Dictionary = {
     nutritionTitle: 'التغذية',
     ofTarget: 'من {target}',
     openNutrition: 'افتح التغذية',
+    scrollCue: 'التمرين والتغذية بالأسفل',
   },
   workouts: {
     metaTitle: 'التمارين',

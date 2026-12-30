@@ -9,6 +9,7 @@ import { sampleDay } from '@/features/nutrition/sample-data';
 import { sampleSession } from '@/features/workouts/sample-data';
 import { fill, getToday } from '@/i18n/format';
 import { getI18n } from '@/i18n/server';
+import { ScrollCue } from './scroll-cue';
 import { WeekStrip } from './week-strip';
 
 export async function HomeScreen() {
@@ -25,12 +26,17 @@ export async function HomeScreen() {
         title={copy.title}
         intro={copy.intro}
       />
+      <ScrollCue
+        label={copy.scrollCue}
+        targetId="overview-title"
+        untilId="home-nutrition-title"
+      />
       <PageBody>
         <WeekStrip />
 
         <section aria-labelledby="overview-title">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 px-1">
-            <SectionTitle id="overview-title">{copy.overviewTitle}</SectionTitle>
+            <SectionTitle id="overview-title" className="scroll-mt-4">{copy.overviewTitle}</SectionTitle>
             <SampleBadge label={t.common.sampleData} />
           </div>
           <PreviewNotice>{copy.notice}</PreviewNotice>

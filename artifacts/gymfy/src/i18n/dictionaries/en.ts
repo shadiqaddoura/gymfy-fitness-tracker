@@ -46,6 +46,7 @@ export const en = {
     nutritionTitle: 'Nutrition',
     ofTarget: 'of {target}',
     openNutrition: 'Open nutrition',
+    scrollCue: 'Workout and nutrition below',
   },
   workouts: {
     metaTitle: 'Workouts',
